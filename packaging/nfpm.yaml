@@ -1,0 +1,27 @@
+# Pacchetto dell'esecutore Checkmk per la sonda di Janus Pulse. Si costruisce
+# con script/costruisci.sh. Licenza GPLv2: contiene i controlli di Checkmk
+# Community; la sonda lo usa solo se installato e acceso dal portale.
+name: janus-pulse-checkmk
+arch: ${ARCH}
+platform: linux
+version: ${VERSIONE}
+version_schema: semver
+section: net
+priority: optional
+maintainer: B.L.S. Consulting S.r.l.
+vendor: B.L.S. Consulting S.r.l.
+license: GPL-2.0-only
+homepage: https://github.com/bls-commits/janus-pulse-checkmk
+description: |
+  Esecutore dei controlli di Checkmk per Janus Pulse.
+  Valuta l'uscita dell'agent Checkmk e i valori SNMP letti dalla sonda con i
+  controlli di Checkmk Community, senza rete né credenziali. Contiene un
+  Python 3.13 autonomo (licenza PSF) e pydantic (licenza MIT).
+contents:
+  # Permessi come nella cartella preparata: il Python e l'avvio sono eseguibili.
+  - src: ${LAVORO}/albero
+    dst: /usr/lib/janus-pulse-checkmk
+    type: tree
+  - src: LICENSE
+    dst: /usr/share/doc/janus-pulse-checkmk/copyright
+    file_info: {mode: 0644}

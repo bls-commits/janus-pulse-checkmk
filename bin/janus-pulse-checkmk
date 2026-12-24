@@ -1,0 +1,15 @@
+#!/usr/lib/janus-pulse-checkmk/python/bin/python3 -I
+"""Avvio dell'esecutore Checkmk, come lo chiama la sonda.
+
+Con -I Python non legge variabili d'ambiente né la cartella corrente: trova
+solo il pacchetto installato accanto a questo file e le sue librerie.
+"""
+import os
+import sys
+
+BASE = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+sys.path[:0] = [BASE, os.path.join(BASE, "lib")]
+
+from janus_cmk.esegui import principale  # noqa: E402
+
+sys.exit(principale())

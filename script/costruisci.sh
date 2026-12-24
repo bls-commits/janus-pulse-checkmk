@@ -35,8 +35,19 @@ python3 -m pip install --quiet --no-compile --only-binary=:all: --require-hashes
 	--platform "$PIATTAFORMA" --python-version 3.13 --implementation cp \
 	--target "$LAVORO/albero/lib" -r "$RADICE/requisiti.txt"
 # L'indice dei controlli: si costruisce qui, non sulla sonda, con lo stesso Python.
-if [ "$ARCH" = "$(dpkg --print-architecture 2>/dev/null || echo amd64)" ]; then PY="$LAVORO/albero/python/bin/python3"; else PY=python3; fi
-"$PY" -I -c 'import sys; sys.path[:0] = [sys.argv[1], sys.argv[1] + "/lib"]; from janus_cmk import caricatore, isolamento; import json; d = sys.argv[1] + "/checkmk"; i = caricatore.costruisci_indice(d); open(d + "/indice.json", "w").write(json.dumps(i, sort_keys=True)); print(len(i["controlli"]), "controlli")' "$LAVORO/albero"
+# Per un'altra architettura servono il Python 3.13 della macchina e le librerie
+# compilate per lei: quelle del pacchetto non si caricano.
+if [ "$ARCH" = "$(dpkg --print-architecture 2>/dev/null || echo amd64)" ]; then
+	PY="$LAVORO/albero/python/bin/python3"
+	LIBRERIE="$LAVORO/albero/lib"
+else
+	PY=${PYTHON_MACCHINA:-python3}
+	LIBRERIE="$LAVORO/lib-macchina"
+	python3 -m pip install --quiet --no-compile --only-binary=:all: --require-hashes \
+		--python-version 3.13 --implementation cp --target "$LIBRERIE" -r "$RADICE/requisiti.txt"
+fi
+"$PY" -I -c 'import sys; sys.path[:0] = sys.argv[1:3]; from janus_cmk import caricatore, isolamento; import json; d = sys.argv[1] + "/checkmk"; i = caricatore.costruisci_indice(d); open(d + "/indice.json", "w").write(json.dumps(i, sort_keys=True)); print(len(i["controlli"]), "controlli")' "$LAVORO/albero" "$LIBRERIE"
+rm -rf "$LAVORO/lib-macchina"
 if command -v nfpm >/dev/null; then
 	export VERSIONE ARCH
 	# nfpm non sostituisce le variabili nei percorsi dei file.

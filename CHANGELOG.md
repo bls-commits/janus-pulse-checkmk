@@ -1,6 +1,10 @@
 # Changelog
 
-## Non rilasciato
+## [Non rilasciato]
+
+## [0.1.0] — 2026-12-24
+
+Prima versione, per Janus Pulse 0.10.0 (controlli `cmk.agent` e `cmk.snmp`).
 
 - Esecutore dei controlli di Checkmk Community 2.5.0p24: JSON in ingresso e in uscita, operazioni `elenco`, `piano`
   ed `esegui`; sezioni dell'agent Checkmk e tabelle SNMP ricostruite come in Checkmk; memoria fra un giro e l'altro

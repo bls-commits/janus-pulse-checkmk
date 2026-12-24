@@ -1,0 +1,63 @@
+name: CI esecutore Checkmk
+
+# Prove dell'esecutore con i sorgenti di Checkmk alla versione fissata e
+# pacchetto .deb per amd64 e arm64.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prove:
+    name: Prove
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Sorgenti di Checkmk e librerie
+        run: |
+          sh script/scarica-checkmk.sh checkmk
+          python -m pip install --require-hashes --only-binary=:all: -r requisiti.txt
+      - name: Prove
+        env:
+          JANUS_CMK_SORGENTI: ${{ github.workspace }}/checkmk
+        run: python -I tests/test_esegui.py -v
+
+  pacchetti:
+    name: Pacchetti
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: prove
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: nfpm
+        run: go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.47.0 && echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Costruzione
+        run: |
+          VERSIONE=$(sed -n 's/^## \[\([0-9][^]]*\)\].*/\1/p' CHANGELOG.md | head -1)
+          for a in amd64 arm64; do LAVORO=dist/$a bash script/costruisci.sh "${VERSIONE:-0.0.0}" $a; done
+          (cd dist && sha256sum */*.deb > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pacchetti
+          path: |
+            dist/*/*.deb
+            dist/SHA256SUMS

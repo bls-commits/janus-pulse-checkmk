@@ -1,0 +1,22 @@
+{
+ "nota": "Controlli di Checkmk provati con i campioni in tests/campioni. Gli altri girano solo con «prova», per scelta dell'amministratore della piattaforma.",
+ "controlli": [
+  "chrony",
+  "cpu_loads",
+  "cpu_threads",
+  "df",
+  "if64",
+  "kernel_util",
+  "mem_win",
+  "printer_supply",
+  "services_summary",
+  "snmp_info",
+  "tcp_conn_stats",
+  "ups_battery_state",
+  "ups_capacity",
+  "ups_out_load",
+  "ups_test",
+  "uptime",
+  "windows_updates"
+ ]
+}

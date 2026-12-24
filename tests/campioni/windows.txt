@@ -1,0 +1,25 @@
+<<<check_mk>>>
+Version: 2.5.0p24
+AgentOS: windows
+<<<uptime>>>
+864000
+<<<df:sep(9)>>>
+C:\	NTFS	104857600	62914560	41943040	60%	C:\
+D:\	NTFS	209715200	20971520	188743680	10%	D:\
+<<<mem>>>
+MemTotal:      16777216 kB
+MemFree:        6291456 kB
+SwapTotal:      4194304 kB
+SwapFree:       4000000 kB
+PageTotal:     20971520 kB
+PageFree:      10000000 kB
+VirtualTotal: 137438953344 kB
+VirtualFree:  137438000000 kB
+<<<services>>>
+wuauserv running/demand Windows Update
+Spooler running/auto Print Spooler
+WinRM stopped/auto Windows Remote Management (WS-Management)
+<<<windows_updates>>>
+0 2 1
+KB5034441 Security Update; KB5034122 Cumulative Update
+KB890830 Malicious Software Removal Tool

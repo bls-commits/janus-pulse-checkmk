@@ -2,6 +2,10 @@
 
 ## [Non rilasciato]
 
+## [0.2.0] — 2026-12-25
+
+Per Janus Pulse 0.13.0 (pacchetti di estensione approvati dal portale).
+
 - **Pacchetti di estensione (MKP) di terzi**, con due chiavi: l'amministratore della piattaforma li verifica e li installa
   sulla sonda (`janus-pulse-checkmk verifica|installa|togli|pacchetti`) e il portale ne approva l'impronta SHA-256, che la
   sonda passa a ogni chiamata (`pacchetti`). Si tengono solo i controlli con l'API `agent_based` v2 nella cartella delle

@@ -1,6 +1,6 @@
 # janus-pulse-checkmk
 
-Versione: 0.1.0
+Versione: 0.2.0
 
 Esecutore dei controlli di **Checkmk Community** per Janus Pulse. Licenza **GPLv2**, come i controlli che contiene;
 per questo vive fuori da `janus-pulse` (analisi di Janus Pulse §9.3, D-PLS-06).

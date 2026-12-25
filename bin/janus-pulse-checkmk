@@ -10,6 +10,12 @@ import sys
 BASE = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.path[:0] = [BASE, os.path.join(BASE, "lib")]
 
+if len(sys.argv) > 1:
+    # Comandi dell'amministratore: pacchetti di estensione (MKP).
+    from janus_cmk import pacchetti  # noqa: E402
+
+    sys.exit(pacchetti.principale(sys.argv[1:]))
+
 from janus_cmk.esegui import principale  # noqa: E402
 
 sys.exit(principale())

@@ -26,7 +26,7 @@ import time
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from . import caricatore, isolamento
+from . import caricatore, isolamento, pacchetti
 
 FORMATO = 1
 MAX_SERVIZI = 2000
@@ -408,8 +408,10 @@ def abilitati() -> list[str]:
         return list(json.load(f)["controlli"])
 
 
-def _scelti(richiesta: Mapping[str, Any], indice: Mapping[str, Any]) -> list[str]:
-    ammessi = abilitati()
+def _scelti(richiesta: Mapping[str, Any], indice: Mapping[str, Any], estesi: list[str] | None = None) -> list[str]:
+    # I controlli dei pacchetti approvati valgono come abilitati: li ha verificati
+    # e approvati l'amministratore della piattaforma.
+    ammessi = abilitati() + (estesi or [])
     chiesti = richiesta.get("controlli")
     if chiesti is None:
         return ammessi
@@ -428,14 +430,20 @@ def gestisci(richiesta: Mapping[str, Any]) -> dict[str, Any]:
     indice = caricatore.leggi_indice()
     operazione = richiesta.get("operazione")
     versione = _versione()
+    try:
+        scelti = pacchetti.approvati(richiesta.get("pacchetti"))
+    except ValueError:
+        raise RichiestaNonValida("pacchetti") from None
+    indice, estesi = pacchetti.unisci(indice, scelti)
     if operazione == "elenco":
         return {
             "formato": FORMATO,
             "checkmk": versione,
-            "abilitati": abilitati(),
+            "abilitati": abilitati() + estesi,
             "disponibili": sorted(indice["controlli"]),
+            "pacchetti": [{k: x[k] for k in ("nome", "versione", "impronta", "controlli")} for x in pacchetti.installati()],
         }
-    nomi = _scelti(richiesta, indice)
+    nomi = _scelti(richiesta, indice, estesi)
     registro = caricatore.Registro(indice)
     sconosciuti = registro.carica(nomi)
     valori = ValoriSNMP(richiesta.get("snmp") or [])

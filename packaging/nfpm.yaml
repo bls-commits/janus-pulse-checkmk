@@ -22,6 +22,11 @@ contents:
   - src: ${LAVORO}/albero
     dst: /usr/lib/janus-pulse-checkmk
     type: tree
+  # Pacchetti di estensione (MKP) installati dall'amministratore: li legge
+  # l'esecutore, solo quelli con l'impronta approvata dal portale.
+  - dst: /var/lib/janus-pulse-checkmk/estensioni
+    type: dir
+    file_info: {mode: 0755}
   - src: LICENSE
     dst: /usr/share/doc/janus-pulse-checkmk/copyright
     file_info: {mode: 0644}

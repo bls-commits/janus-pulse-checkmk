@@ -33,7 +33,7 @@ jobs:
       - name: Prove
         env:
           JANUS_CMK_SORGENTI: ${{ github.workspace }}/checkmk
-        run: python -I tests/test_esegui.py -v
+        run: python -I tests/test_esegui.py -v && python -I tests/test_pacchetti.py -v
 
   pacchetti:
     name: Pacchetti
